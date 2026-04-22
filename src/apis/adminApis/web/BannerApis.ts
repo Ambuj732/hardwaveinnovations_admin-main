@@ -1,0 +1,43 @@
+"use server";
+import { GetAnyToken, GetHost } from "@/apis/extraApis/GetAnyToken";
+import { ApiBaseUrl } from "@/lib/Base_url/APi";
+import axios, { AxiosError } from "axios";
+
+export async function handleBannerAddModel(Data: FormData) {
+    const token = await GetAnyToken();
+    const host = await GetHost();
+
+    try {
+        const result = await axios.post(ApiBaseUrl + "admin_web/banner/", Data, {
+            headers: {
+                "Content-Type": "multipart/form-data",
+                Authorization: `Bearer ${token}`,
+                domain: host,
+            },
+        });
+
+        return result.data;
+    } catch (error) {
+        const errors = error as AxiosError<{ message?: string; detail?: string }>;
+        return errors?.response?.data;
+    }
+}
+
+export async function handleBannerUpdateModel(Data: FormData) {
+    const token = await GetAnyToken();
+    const host = await GetHost();
+
+    try {
+        const result = await axios.put(ApiBaseUrl + "admin_web/banner/", Data, {
+            headers: {
+                "Content-Type": "multipart/form-data",
+                Authorization: `Bearer ${token}`,
+                domain: host,
+            },
+        });
+        return result.data;
+    } catch (error) {
+        const errors = error as AxiosError<{ message?: string; detail?: string }>;
+        return errors?.response?.data;
+    }
+}

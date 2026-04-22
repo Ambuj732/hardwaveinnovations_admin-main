@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-darkBlack: #2a2a2a;
+  --color-grayColor: #eaeaea;
+  --color-textColor: #1a1a1a;
+  --color-redColor: #c2272c;
+  --color-white: #ffffff;
+  --color-lineColor: #cccccc;
+  --color-TableHeader: #d3d3d3;
+  --color-greenColor: #34c759;
+  --color-lightRed: #ff3b30;
+  --color-lightgray: #f2f2f2;
+  --color-darkGray: #666666;
+  --color-cyan: #32ade6;
+  --color-orange: #ff9500;
+  --color-indigo: #5856d6;
+  --color-purple: #af52de;
+  --color-brown: #a2845e;
+  --color-mint: #00c7be;
+
+  /* viraj class for distributor */
+  --color-grayBorder: #cccccc;
+  --color-tableHover: #eaeaea;
+
+  /* font size */
+  --color-err: #ff3b30;
+  --color-blueGreen: #097a90;
+  --color-greenBlueish: #43916f;
+  --color-yellow: #fca504;
+  --color-purplePink: #af52de;
+
+
+  --text-font7: 7px;
+  --text-font8: 8px;
+  --text-font9: 9px;
+  --text-font10: 10px;
+  --text-font11: 11px;
+  --text-font12: 12px;
+  --text-font13: 13px;
+  --text-font14: 14px;
+  --text-font15: 15px;
+  --text-font16: 16px;
+  --text-font17: 17px;
+  --text-font18: 18px;
+  --text-font19: 19px;
+  --text-font20: 20px;
+  --text-font22: 22px;
+  --text-font24: 24px;
+  --text-font26: 26px;
+  --text-font28: 28px;
+  --text-font30: 30px;
+  --text-font32: 32px;
+  --text-font34: 34px;
+  --text-font36: 36px;
+  --text-font38: 38px;
+  --text-font40: 40px;
+  --text-font42: 42px;
+  --text-font44: 44px;
+  --text-font46: 46px;
+  --text-font48: 48px;
+  --text-font50: 50px;
+}
+:root {
+  --font-poppins: "Poppins", sans-serif;
+}
+.font-poppins {
+  font-family: var(--font-poppins);
+}
+
+.submitBtn {
+  @apply bg-redColor px-3 py-[8px] h-[42px] rounded-sm text-center text-white uppercase w-full font-medium hover:bg-textColor transition-all duration-300 ease-in cursor-pointer;
+}
+
+.redBtn {
+  @apply bg-redColor px-3 py-[7px] text-font13 md:text-font15 font-medium  rounded-[3px] text-center text-white uppercase w-full hover:bg-textColor transition-all duration-300 ease-in cursor-pointer;
+}
+
+.SmallBtn {
+  @apply bg-redColor px-[10px] py-[6px] text-font13 md:text-font14 font-medium  rounded-[3px] text-center text-white uppercase w-full hover:bg-textColor transition-all duration-300 ease-in cursor-pointer;
+}
+
+.account-logo1 {
+  min-height: 100vh;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  flex-wrap: wrap;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+/* Remove input type number arrow */
+/* Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Verify Input */
+:where(.vi__character) {
+  @apply text-textColor !text-font15 !font-normal border !border-textColor !h-[43px] !leading-[40px];
+}
+:where(.vi__character--inactive) {
+  @apply text-textColor text-font15 font-medium border !border-textColor !bg-transparent;
+}
+:where(.vi__character--selected) {
+  @apply !text-textColor !outline-none;
+}
+:where(.vi__container) {
+  @apply !h-[43px];
+}
+
+/** horizontal scroll bar */
+.scrollbar-remove::-webkit-scrollbar {
+  @apply w-0;
+}
+.horizontal-scroll::-webkit-scrollbar {
+  @apply h-[3px] w-[3px];
+}
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  @apply rounded-sm bg-textColor;
+}
+.horizontal-scroll::-webkit-scrollbar-track {
+  @apply bg-lineColor;
+}
+
+/* inputFile */
+.inputFile[type="file"]::file-selector-button {
+  @apply bg-redColor px-2 py-[2px] rounded-[3px] text-font13 font-normal text-white border border-redColor;
+}
+.ql-toolbar.ql-snow {
+  @apply bg-grayColor;
+}
+
+.tabButton {
+  @apply text-font14 text-textColor uppercase font-medium px-4 py-[6px];
+}
+.Mobile-tabButton {
+  @apply text-font14 text-textColor uppercase font-medium px-2 py-[6px] w-full text-start;
+}
+/* Date-picker */
+.rmdp-input {
+  @apply focus:outline-0 focus:ring-0 shadow-none !border !border-lineColor bg-transparent !px-2 !py-4 !rounded-[4px] !outline-none !w-full !text-font14 placeholder:text-textColor/30 focus:bg-lineColor/20;
+}
+.rmdp-container {
+  @apply w-full;
+}
+.icon-tabler-calendar-event {
+  @apply !me-2 !text-redColor;
+}
+.rmdp-day.rmdp-selected span:not(.highlight) {
+  @apply !bg-redColor;
+}
+.rmdp-week-day {
+  @apply !text-redColor;
+}
+.rmdp-arrow {
+  @apply !border-redColor border;
+}
+
+/* viraj distributor class */
+.form-control {
+  @apply border-grayBorder text-font14 leading-[24px] text-textColor font-normal border px-3 py-[7px] w-full rounded-[5px] placeholder:text-TableHeader relative focus:ring-0 focus:outline-none focus:border focus:border-grayBorder;
+}
+.btn-red {
+  @apply bg-redColor min-h-[40px] rounded-md py-1 text-white flex justify-center items-center gap-1 px-4 uppercase cursor-pointer;
+}
+.button {
+  @apply bg-redColor px-3 py-[8px] text-white text-font14 uppercase font-medium rounded-[5px] transition-all ease-in duration-300 hover:bg-textColor cursor-pointer;
+}

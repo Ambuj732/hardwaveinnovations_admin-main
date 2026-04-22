@@ -1,0 +1,22 @@
+import React from "react";
+import { FieldErrors, FieldValues, Path } from "react-hook-form";
+
+type InputErrorProps<T extends FieldValues> = {
+  errors: FieldErrors<T>;
+  inputname: Path<T>;
+};
+
+const InputError = <T extends FieldValues>({
+  errors,
+  inputname,
+}: InputErrorProps<T>) => {
+  const errorMessage = errors?.[inputname]?.message;
+
+  return errorMessage ? (
+    <p className="text-red-600 text-xs capitalize text-start">
+      {String(errorMessage)}
+    </p>
+  ) : null;
+};
+
+export default InputError;
